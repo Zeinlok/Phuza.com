@@ -4,15 +4,15 @@
    ===================================================================== */
 window.PHUZA = {
   // Endereco do teu Worker da Cloudflare (sem "/" no fim)
-  API: "https://SEU-WORKER.SEU-USUARIO.workers.dev",
+  API: "https://phuza-pagamentos.zeinadine-abd.workers.dev",
 
   // WhatsApp de suporte, so numeros com indicativo (ex.: 258841234567). Deixa "" para esconder.
-  SUPORTE_WHATSAPP: "",
+  SUPORTE_WHATSAPP: "868532678",
 
   // Os 3 links de pagamento criados no PaySuite (um por plano)
   PLANOS: [
-    { id: "1h",  nome: "1 hora",   preco: 10, link: "COLA_AQUI_O_LINK_PAYSUITE_DE_10MT" },
-    { id: "12h", nome: "12 horas", preco: 50, link: "COLA_AQUI_O_LINK_PAYSUITE_DE_50MT", tag: "Mais popular" },
-    { id: "24h", nome: "24 horas", preco: 90, link: "COLA_AQUI_O_LINK_PAYSUITE_DE_90MT", tag: "Melhor preço" }
+    { id: "1h",  nome: "1 hora",   preco: 10, link: "https://phuza-pagamentos.zeinadine-abd.workers.dev/r/1h/vamos" },
+    { id: "12h", nome: "12 horas", preco: 50, link: "https://phuza-pagamentos.zeinadine-abd.workers.dev/r/12h/vamos2", tag: "Mais popular" },
+    { id: "24h", nome: "24 horas", preco: 90, link: "https://phuza-pagamentos.zeinadine-abd.workers.dev/r/24h/vamos24", tag: "Melhor preço" }
   ]
 };

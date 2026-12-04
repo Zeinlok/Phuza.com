@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Phuza - Verificação</title>
+<link rel="stylesheet" href="STYLE.css">
+<style>
+  body{display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}
+  .vbox{max-width:480px;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(0,102,204,.5);border-radius:18px;padding:32px 22px}
+  .vbox h1{font-size:1.4rem;margin:0 0 12px}
+  .vbox p{margin:8px 0;line-height:1.5}
+  .vbox .small{font-size:.85rem;opacity:.75}
+  .vbox .cod{font-family:monospace;background:rgba(0,0,0,.4);padding:6px 10px;border-radius:8px;display:inline-block;word-break:break-all;margin:6px 0}
+  .vbox a.btn{display:inline-block;margin:10px 6px 0;padding:12px 20px;border-radius:10px;font-weight:700;color:#fff;background:#0066cc;text-decoration:none}
+  .vbox a.btn.ver{background:#28a745}
+  .spin{width:34px;height:34px;border:4px solid rgba(255,255,255,.2);border-top-color:#28a745;border-radius:50%;margin:0 auto 14px;animation:g 1s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="vbox" id="box"><div class="spin"></div><h1>A verificar...</h1></div>
+<script src="config.js"></script>
+<script>
+(function () {
+  var C = window.PHUZA, box = document.getElementById("box");
+  var LS_ORDER = "phuza_order", LS_DEV = "phuza_dev", mem = {};
+
+  function ls(op, k, v) { try { return op === "get" ? localStorage.getItem(k) : op === "set" ? (localStorage.setItem(k, v), true) : localStorage.removeItem(k); } catch (e) { return op === "set" ? false : null; } }
+  function deviceId() {
+    var d = ls("get", LS_DEV);
+    if (d && /^[a-f0-9]{32}$/.test(d)) return d;
+    var a = new Uint8Array(16); crypto.getRandomValues(a);
+    d = Array.prototype.map.call(a, function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    if (!ls("set", LS_DEV, d)) throw new Error("storage");
+    return d;
+  }
+  function esc(t) { var e = document.createElement("div"); e.textContent = t; return e.innerHTML; }
+  function carregando(t) { box.innerHTML = '<div class="spin"></div><h1>' + esc(t) + "</h1>"; }
+  function erro(titulo, texto, codigo, verJogo) {
+    var wa = "";
+    if (C.SUPORTE_WHATSAPP && codigo) {
+      wa = '<a class="btn" href="https://wa.me/' + C.SUPORTE_WHATSAPP + "?text=" + encodeURIComponent("Olá, paguei no Phuza e não consegui entrar. Código: " + codigo) + '">Falar com o suporte</a>';
+    }
+    box.innerHTML = "<h1>" + esc(titulo) + "</h1><p>" + esc(texto) + "</p>" +
+      (codigo ? '<p class="small">O teu código de suporte:<br><span class="cod">' + esc(codigo) + "</span></p>" : "") +
+      (verJogo ? '<a class="btn ver" href="pago.html">Abrir o jogo</a>' : '<a class="btn" href="pago.html">Ver planos</a>') + wa;
+  }
+
+  var params = new URLSearchParams(location.search);
+  var plano = params.get("plano"), ret = params.get("ret"), erroRet = params.get("erro");
+
+  if (plano) iniciar(plano);
+  else if (ret) { history.replaceState(null, "", "verificacao.html"); reclamar(ret); }
+  else if (erroRet) erro("Retorno não validado", "Esta página só abre o jogo automaticamente quando voltas do pagamento no PaySuite. Links colados, partilhados ou atualizados não funcionam.", null, false);
+  else erro("Nada para verificar", "Escolhe um plano para começar.", null, false);
+
+  // ----- PASSO 1: escolher plano -> pedido pendente -> PaySuite -----
+  function iniciar(id) {
+    var p = (C.PLANOS || []).filter(function (x) { return x.id === id; })[0];
+    if (!p) return erro("Plano inválido", "Volta atrás e escolhe um plano.", null, false);
+    carregando("A preparar o teu pedido de " + p.nome + "...");
+    var dev;
+    try { dev = deviceId(); } catch (e) { return erro("O teu navegador bloqueia o armazenamento", "Sai do modo privado/anónimo (ou ativa o armazenamento do site) e tenta de novo.", null, false); }
+    fetch(C.API + "/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: id, device: dev }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!ls("set", LS_ORDER, JSON.stringify({ id: d.order, plan: id }))) throw new Error("storage");
+        box.innerHTML = '<div class="spin"></div><h1>A abrir o pagamento de ' + esc(p.preco + " MT") + '...</h1><p class="small">Depois de pagar, <b>espera ser levado de volta automaticamente</b> ao Phuza. Não feches a página do PaySuite antes disso.</p>';
+        setTimeout(function () { location.replace(p.link); }, 1200);
+      })
+      .catch(function (e) {
+        erro("Não foi possível preparar o pagamento", e.message === "429" ? "Muitas tentativas seguidas. Espera um pouco e tenta de novo." : "Verifica a tua ligação e tenta de novo.", null, false);
+      });
+  }
+
+  // ----- PASSO 2: voltou do PaySuite -> compara com o pedido pendente -----
+  function reclamar(nonce) {
+    carregando("A confirmar o teu pagamento...");
+    var order = null, dev;
+    try { order = JSON.parse(ls("get", LS_ORDER) || "null"); dev = deviceId(); } catch (e) {}
+    if (!order || !dev) return erro("Pedido não encontrado neste aparelho", "Pagaste noutro navegador ou aparelho? Manda o código abaixo ao suporte e libertamos o teu acesso.", nonce, false);
+
+    fetch(C.API + "/api/claim", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order: order.id, nonce: nonce, device: dev }) })
+      .then(function (r) { return r.json().then(function (j) { j._s = r.status; return j; }); })
+      .then(function (d) {
+        if (d.ok) {
+          ls("remove", LS_ORDER);
+          carregando("Pagamento confirmado! A abrir o jogo...");
+          return setTimeout(function () { location.replace("pago.html#t=" + d.token); }, 800);
+        }
+        var m = {
+          nonce: ["Retorno já usado ou expirado", "Este retorno só funciona uma vez e durante poucos minutos. Se já entraste, abre o jogo. Se não, usa o suporte.", nonce, true],
+          no_order: ["Pedido não encontrado neste aparelho", "Pagaste noutro navegador ou aparelho? Manda o código abaixo ao suporte e libertamos o teu acesso.", nonce, false],
+          used: ["Este pedido já foi usado", "Já recebeste o acesso deste pedido. Abre o jogo no mesmo aparelho.", nonce, true],
+          plan: ["O plano pago não corresponde ao escolhido", "Pagaste um plano diferente do que escolheste no site. Fala com o suporte com o código abaixo.", nonce, false],
+          order_expired: ["O pedido demorou demasiado", "O pedido foi feito há muito tempo. Fala com o suporte com o código abaixo.", nonce, false]
+        }[d.error] || ["Não foi possível confirmar", "Tenta de novo ou fala com o suporte.", nonce, false];
+        erro(m[0], m[1], m[2], m[3]);
+      })
+      .catch(function () { erro("Sem ligação ao servidor", "Verifica a tua ligação e recarrega esta página. O teu pagamento não se perde.", nonce, false); });
+  }
+})();
+</script>
+</body>
+</html>

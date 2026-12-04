@@ -10,7 +10,7 @@
 <style>
   body{display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}
   .vbox{max-width:480px;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(0,102,204,.5);border-radius:18px;padding:32px 22px}
-  .vbox h1{font-size:1.4rem;margin:0 0 12px}
+  .vbox h1{font-size:1.4rem;margin:0 0 12px;color:var(--text-light,#f0f0f0)}
   .vbox p{margin:8px 0;line-height:1.5}
   .vbox .small{font-size:.85rem;opacity:.75}
   .vbox .cod{font-family:monospace;background:rgba(0,0,0,.4);padding:6px 10px;border-radius:8px;display:inline-block;word-break:break-all;margin:6px 0}
@@ -61,6 +61,8 @@
   function iniciar(id) {
     var p = (C.PLANOS || []).filter(function (x) { return x.id === id; })[0];
     if (!p) return erro("Plano inválido", "Volta atrás e escolhe um plano.", null, false);
+    if (!C.API || C.API.indexOf("SEU-WORKER") !== -1) return erro("Site ainda não configurado", "Falta preencher o endereço do servidor (API) no ficheiro config.js.", null, false);
+    if (!p.link || p.link.indexOf("COLA_AQUI") !== -1 || p.link.indexOf("http") !== 0) return erro("Link de pagamento em falta", "Falta colar o link do PaySuite do plano de " + p.nome + " no ficheiro config.js.", null, false);
     carregando("A preparar o teu pedido de " + p.nome + "...");
     var dev;
     try { dev = deviceId(); } catch (e) { return erro("O teu navegador bloqueia o armazenamento", "Sai do modo privado/anónimo (ou ativa o armazenamento do site) e tenta de novo.", null, false); }
@@ -72,7 +74,12 @@
         setTimeout(function () { location.replace(p.link); }, 1200);
       })
       .catch(function (e) {
-        erro("Não foi possível preparar o pagamento", e.message === "429" ? "Muitas tentativas seguidas. Espera um pouco e tenta de novo." : "Verifica a tua ligação e tenta de novo.", null, false);
+        var m = String(e && e.message);
+        var txt = m === "429" ? "Muitas tentativas seguidas. Espera um pouco e tenta de novo."
+          : /^\d+$/.test(m) ? "O servidor respondeu com o erro " + m + ". Se continuar, fala com o suporte."
+          : "Não foi possível falar com o servidor. Verifica a ligação e tenta de novo.";
+        erro("Não foi possível preparar o pagamento", txt, null, false);
+        try { console.error("Phuza /api/start falhou:", e); } catch (x) {}
       });
   }
 

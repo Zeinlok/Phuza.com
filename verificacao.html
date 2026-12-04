@@ -75,11 +75,21 @@
       })
       .catch(function (e) {
         var m = String(e && e.message);
-        var txt = m === "429" ? "Muitas tentativas seguidas. Espera um pouco e tenta de novo."
-          : /^\d+$/.test(m) ? "O servidor respondeu com o erro " + m + ". Se continuar, fala com o suporte."
-          : "Não foi possível falar com o servidor. Verifica a ligação e tenta de novo.";
-        erro("Não foi possível preparar o pagamento", txt, null, false);
         try { console.error("Phuza /api/start falhou:", e); } catch (x) {}
+        if (m === "429") return erro("Não foi possível preparar o pagamento", "Muitas tentativas seguidas. Espera um pouco e tenta de novo.", null, false);
+        if (/^\d+$/.test(m)) return erro("Não foi possível preparar o pagamento", "O servidor respondeu com o erro " + m + ". Se continuar, fala com o suporte.", null, false);
+        diagnosticar();
+      });
+  }
+
+  // O navegador esconde a causa de um bloqueio CORS. Esta sonda distingue "servidor errado" de "site nao autorizado".
+  function diagnosticar() {
+    fetch(C.API + "/api/cards", { mode: "no-cors" })
+      .then(function () {
+        erro("O servidor não aceita este site", "O servidor existe, mas só aceita pedidos de outro endereço. No Cloudflare, a variável ALLOWED_ORIGIN (ou SITE_URL) tem de começar exatamente por: " + location.origin + " — depois carrega em Deploy.", null, false);
+      })
+      .catch(function () {
+        erro("Não consegui chegar ao servidor", "Confirma o endereço da API no config.js (" + C.API + "). Abre-o no navegador com /api/cards no fim: deve aparecer uma mensagem curta. Pode também ser a tua ligação ou um bloqueador de anúncios.", null, false);
       });
   }
 

@@ -274,6 +274,14 @@
                 width: 100%;
                 margin: 10px 0;
             }
+            .btn-primary-custom1, .btn-secondary-custom {
+                padding: 12px 25px;
+                font-size: 1rem;
+                display: block;
+                width: 100%;
+                height:cover;
+                margin: 10px 0;
+            }
         }
 
         /* Scrollbar */
@@ -504,3 +512,81 @@
        
 
         }
+
+
+/* ===================== Phuza v2: acrescentos ===================== */
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 90px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 3px; }
+
+/* Hero */
+.hero-kicker { display:inline-block; font-weight:700; letter-spacing:2px; text-transform:uppercase; font-size:.95rem; color:var(--accent-green); border:1px solid rgba(0,153,51,.5); border-radius:50px; padding:6px 16px; margin-bottom:1rem; }
+.hero-trust { list-style:none; padding:0; margin:1.5rem 0 0; display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; color:var(--text-secondary); font-weight:600; }
+.hero-trust li::before { content:"\2713\00a0"; color:var(--accent-green); font-weight:900; }
+.hero-card-demo { width:min(300px,80%); aspect-ratio:3/4; margin:0 auto; border-radius:22px; border:3px solid var(--accent-blue); background:var(--gradient-primary), rgba(10,10,10,.9); box-shadow:var(--glow-blue); display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:1.6rem 1rem; text-align:center; transform:rotate(4deg); animation:float 6s ease-in-out infinite; }
+.hero-card-demo .hc-top { font-family:'Orbitron',monospace; font-weight:900; font-size:1.4rem; color:var(--accent-blue); }
+.hero-card-demo .hc-main { font-family:'Orbitron',monospace; font-weight:900; font-size:1.7rem; line-height:1.25; background:linear-gradient(45deg,var(--accent-blue),var(--accent-green)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero-card-demo .hc-bottom { border:2px solid #cc0000; color:#ff6666; border-radius:50%; width:48px; height:48px; display:flex; align-items:center; justify-content:center; font-weight:900; }
+
+/* Planos */
+.plan-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem; align-items:stretch; }
+.plan-card { position:relative; background:rgba(20,20,20,.85); border:1px solid rgba(0,102,204,.4); border-radius:20px; padding:2rem 1.4rem; text-align:center; display:flex; flex-direction:column; transition:transform .3s ease, border-color .3s ease; }
+.plan-card:hover { transform:translateY(-6px); border-color:var(--accent-green); }
+.plan-card.destaque { border-color:var(--accent-green); box-shadow:var(--glow-green); }
+.plan-card .plan-tag { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--accent-green); color:#fff; font-size:.75rem; font-weight:700; padding:3px 12px; border-radius:20px; white-space:nowrap; }
+.plan-card .plan-name { font-family:'Orbitron',monospace; font-size:1.3rem; margin-bottom:.4rem; }
+.plan-card .plan-price { font-size:2.6rem; font-weight:700; color:var(--accent-green); line-height:1.1; }
+.plan-card .plan-price small { font-size:1rem; color:var(--text-secondary); }
+.plan-card .plan-note { color:var(--text-secondary); min-height:1.6em; margin:.4rem 0 1rem; }
+.plan-card .btn { margin-top:auto; }
+.plan-card.free { border-style:dashed; }
+
+/* FAQ */
+details.faq { background:rgba(20,20,20,.8); border:1px solid rgba(0,102,204,.3); border-radius:14px; padding:1rem 1.2rem; margin-bottom:.8rem; }
+details.faq[open] { border-color:var(--accent-green); }
+details.faq summary { cursor:pointer; font-weight:700; font-size:1.15rem; list-style:none; display:flex; justify-content:space-between; gap:1rem; }
+details.faq summary::-webkit-details-marker { display:none; }
+details.faq summary::after { content:"+"; color:var(--accent-green); font-size:1.5rem; line-height:1; }
+details.faq[open] summary::after { content:"\2212"; }
+details.faq p, details.faq ul { margin:.8rem 0 0; color:var(--text-secondary); }
+
+/* Faixa de contacto */
+.contact-band { background:var(--gradient-primary); border:1px solid rgba(0,102,204,.4); border-radius:20px; padding:2.2rem 1.5rem; text-align:center; }
+
+/* Rodape */
+.footer-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.4rem; margin:1rem 0; }
+.footer-links a, .footer-links .linklike { color:var(--text-secondary); text-decoration:none; font-weight:600; }
+.footer-links a:hover, .footer-links .linklike:hover { color:var(--accent-green); }
+.linklike { background:none; border:0; padding:0; font:inherit; cursor:pointer; }
+.social-links a[data-social] { display:none; }
+.social-links a[data-social].on { display:inline-block; }
+
+/* Botao flutuante de suporte */
+.phz-wa { position:fixed; left:14px; bottom:14px; z-index:4500; background:#25d366; color:#06210f !important; font-weight:800; text-decoration:none; padding:11px 16px; border-radius:50px; box-shadow:0 6px 18px rgba(0,0,0,.45); display:none; }
+.phz-wa:hover { filter:brightness(1.08); }
+
+/* Paginas de texto (privacidade, contacto) */
+.legal-page { max-width:860px; margin:0 auto; padding:110px 16px 40px; }
+.legal-page h1 { font-family:'Orbitron',monospace; color:var(--text-light); text-align:left; font-size:clamp(1.8rem,5vw,2.6rem); margin-bottom:.5rem; }
+.legal-page h2 { color:var(--accent-blue); font-size:1.5rem; margin:2rem 0 .6rem; font-weight:700; }
+.legal-page p, .legal-page li { color:var(--text-secondary); font-size:1.1rem; line-height:1.55; }
+.legal-page ul { padding-left:1.3rem; }
+.legal-page .meta { color:var(--accent-green); font-weight:700; }
+.legal-page table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:1rem; }
+.legal-page th, .legal-page td { border:1px solid rgba(0,102,204,.35); padding:.6rem .7rem; text-align:left; vertical-align:top; background:transparent; color:var(--text-secondary); }
+.legal-page th { background:rgba(0,102,204,.18); color:var(--text-light); }
+.table-scroll { overflow-x:auto; }
+
+/* Correcoes de leitura e topo (Phuza v2.1) */
+.hero-section { padding: 110px 0 50px; }
+.hero-section .hero-title { text-align: left; margin-bottom: 1rem; }
+.btn-primary-custom, .btn-primary-custom:hover, .btn-primary-custom:focus { color: #fff; }
+@media (max-width: 768px) {
+  .hero-card-demo { display: none; }
+  .hero-section { padding: 100px 0 30px; min-height: auto; }
+  .hero-subtitle { margin-bottom: 1.5rem; }
+  .hero-trust { margin-top: 1rem; }
+}
+
+/* Phuza v2.2 */
+.plan-card .btn { padding: 14px 16px; font-size: 1rem; letter-spacing: 1px; width: 100%; margin: auto 0 0; }

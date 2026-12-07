@@ -7,6 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Phuza - Verificação</title>
 <link rel="stylesheet" href="STYLE.css">
+<link rel="icon" type="image/png" href="zeinlok web logo1.png">
+<script src="analytics.js"></script>
 <style>
   body{display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}
   .vbox{max-width:480px;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(0,102,204,.5);border-radius:18px;padding:32px 22px}
@@ -20,12 +22,15 @@
   @keyframes g{to{transform:rotate(360deg)}}
 </style>
 </head>
-<body>
+<body data-no-float>
 <div class="vbox" id="box"><div class="spin"></div><h1>A verificar...</h1></div>
 <script src="config.js"></script>
+<script src="site.js"></script>
 <script>
 (function () {
   var C = window.PHUZA, box = document.getElementById("box");
+  function track(n, p) { if (window.phuzaTrack) window.phuzaTrack(n, p); }
+  function itemDe(id) { var p = (C.PLANOS || []).filter(function (x) { return x.id === id; })[0] || {}; return { value: p.preco, items: [{ item_id: id, item_name: p.nome, price: p.preco, quantity: 1 }] }; }
   var LS_ORDER = "phuza_order", LS_DEV = "phuza_dev", mem = {};
 
   function ls(op, k, v) { try { return op === "get" ? localStorage.getItem(k) : op === "set" ? (localStorage.setItem(k, v), true) : localStorage.removeItem(k); } catch (e) { return op === "set" ? false : null; } }
@@ -41,12 +46,18 @@
   function carregando(t) { box.innerHTML = '<div class="spin"></div><h1>' + esc(t) + "</h1>"; }
   function erro(titulo, texto, codigo, verJogo) {
     var wa = "";
-    if (C.SUPORTE_WHATSAPP && codigo) {
-      wa = '<a class="btn" href="https://wa.me/' + C.SUPORTE_WHATSAPP + "?text=" + encodeURIComponent("Olá, paguei no Phuza e não consegui entrar. Código: " + codigo) + '">Falar com o suporte</a>';
+    var waLink = codigo && window.phuzaWhatsAppLink ? window.phuzaWhatsAppLink("Olá, paguei no Phuza e não consegui entrar. Código: " + codigo) : "";
+    if (waLink) {
+      wa = '<a class="btn" href="' + waLink + '" target="_blank" rel="noopener" data-track="support_click" data-track-channel="whatsapp_error">Falar com o suporte</a>';
     }
     box.innerHTML = "<h1>" + esc(titulo) + "</h1><p>" + esc(texto) + "</p>" +
       (codigo ? '<p class="small">O teu código de suporte:<br><span class="cod">' + esc(codigo) + "</span></p>" : "") +
       (verJogo ? '<a class="btn ver" href="pago.html">Abrir o jogo</a>' : '<a class="btn" href="pago.html">Ver planos</a>') + wa;
+  }
+
+  if (location.protocol === "file:") {
+    erro("Estás a abrir o ficheiro do teu computador", "Isto só funciona no site publicado, não com duplo clique no ficheiro. Abre o endereço do site (começa por https://) no navegador.", null, false);
+    return;
   }
 
   var params = new URLSearchParams(location.search);
@@ -61,6 +72,8 @@
   function iniciar(id) {
     var p = (C.PLANOS || []).filter(function (x) { return x.id === id; })[0];
     if (!p) return erro("Plano inválido", "Volta atrás e escolhe um plano.", null, false);
+    // Protecao: "link" tem de ser o de PAGAMENTO do PaySuite, nunca o de retorno (/r/) nem o do Worker
+    if (p.link && (/\/r\/(1h|12h|24h)\//.test(p.link) || (C.API && p.link.indexOf(C.API) === 0))) return erro("Link errado no config.js", "O link do plano de " + p.nome + " é o de RETORNO. Aqui tem de estar o link de pagamento do PaySuite (começa por https://paysuite.tech/l/...).", null, false);
     if (!C.API || C.API.indexOf("SEU-WORKER") !== -1) return erro("Site ainda não configurado", "Falta preencher o endereço do servidor (API) no ficheiro config.js.", null, false);
     if (!p.link || p.link.indexOf("COLA_AQUI") !== -1 || p.link.indexOf("http") !== 0) return erro("Link de pagamento em falta", "Falta colar o link do PaySuite do plano de " + p.nome + " no ficheiro config.js.", null, false);
     carregando("A preparar o teu pedido de " + p.nome + "...");
@@ -71,11 +84,13 @@
       .then(function (d) {
         if (!ls("set", LS_ORDER, JSON.stringify({ id: d.order, plan: id }))) throw new Error("storage");
         box.innerHTML = '<div class="spin"></div><h1>A abrir o pagamento de ' + esc(p.preco + " MT") + '...</h1><p class="small">Depois de pagar, <b>espera ser levado de volta automaticamente</b> ao Phuza. Não feches a página do PaySuite antes disso.</p>';
+        var it = itemDe(id); track("begin_checkout", { currency: "MZN", value: it.value, items: it.items });
         setTimeout(function () { location.replace(p.link); }, 1200);
       })
       .catch(function (e) {
         var m = String(e && e.message);
         try { console.error("Phuza /api/start falhou:", e); } catch (x) {}
+        track("checkout_error", { reason: /^\d+$/.test(m) ? m : "rede" });
         if (m === "429") return erro("Não foi possível preparar o pagamento", "Muitas tentativas seguidas. Espera um pouco e tenta de novo.", null, false);
         if (/^\d+$/.test(m)) return erro("Não foi possível preparar o pagamento", "O servidor respondeu com o erro " + m + ". Se continuar, fala com o suporte.", null, false);
         diagnosticar();
@@ -104,10 +119,12 @@
       .then(function (r) { return r.json().then(function (j) { j._s = r.status; return j; }); })
       .then(function (d) {
         if (d.ok) {
+          var it = itemDe(d.plan); track("purchase", { transaction_id: d.user, currency: "MZN", value: it.value, items: it.items });
           ls("remove", LS_ORDER);
           carregando("Pagamento confirmado! A abrir o jogo...");
           return setTimeout(function () { location.replace("pago.html#t=" + d.token); }, 800);
         }
+        track("purchase_claim_failed", { reason: d.error || "desconhecido" });
         var m = {
           nonce: ["Retorno já usado ou expirado", "Este retorno só funciona uma vez e durante poucos minutos. Se já entraste, abre o jogo. Se não, usa o suporte.", nonce, true],
           no_order: ["Pedido não encontrado neste aparelho", "Pagaste noutro navegador ou aparelho? Manda o código abaixo ao suporte e libertamos o teu acesso.", nonce, false],

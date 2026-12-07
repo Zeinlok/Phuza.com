@@ -1,22 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PHUZA - Jogo Grátis</title>
+    <title>Phuza | Jogo grátis: 10 cartas de desafios</title>
+    <meta name="description" content="Experimenta o Phuza grátis: 10 cartas de desafios para jogar no telemóvel. Maiores de 18 anos.">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="STYLE.css">
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q27E7G194T"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-Q27E7G194T');
-</script>
+        <link rel="icon" type="image/png" href="zeinlok web logo1.png">
+    <script src="config.js"></script>
+    <script src="analytics.js"></script>
     <style>
         /* Add some basic styling for the overlay and button */
         .overlay {
@@ -61,36 +56,26 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
-            <a class="navbar-brand" href="#">PHUZA</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <a class="navbar-brand" href="index.html">PHUZA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Início</a>
+                <ul class="navbar-nav me-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Jogar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="JogoGratis.html">Jogo grátis</a></li>
+                            <li><a class="dropdown-item" href="pago.html">Jogo pago</a></li>
+                        </ul>
                     </li>
-                    <div class="dropdown">
-                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="true" style="background-color: transparent; border: none;">
-                            jogar
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item diviver" href="JogoGratis.html"> jogo gratis</a></li>
-                            <li><a class="dropdown-item divider" href="pago.html">jogo pago</a></li>
-                        </ul>
-                    </div>
-                    <div class="dropdown">
-                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="true" style="background-color: transparent; border: none;">
-                            Sobre
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item diviver" href="phuza_website (1).html">Como jogar</a></li>
-                            <li><a class="dropdown-item divider" href="phuza_website (1).html">Recursos</a></li>
-                        </ul>
-                    </div>
-                    <li class="nav-item">
+                    <li class="nav-item"><a class="nav-link" href="index.html#como-jogar">Como jogar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#planos">Preços</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">Perguntas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
                 </ul>
-                <button class="btn btn-hidden">ESCONDIDO</button>
+                <a href="sorteio.html"><button class="btn btn-hidden" type="button">ESCONDIDO</button></a>
             </div>
         </div>
     </nav>
@@ -131,31 +116,39 @@
                     <img class="foto" src="https://static.wixstatic.com/media/d48907_b690f39ba54e4c18a0fcbd0500c7bd15~mv2.png" alt="Carta 196">
                 </div>
                 
-                <div class="imagem">
-                    <p style="display: flex; justify-self: end;"> 
-                        <img style="display: flex; justify-content: end;" src="c:\Users\faruk\Downloads\Funny skeleton walking with beer jars by lokoz_edited.png" alt="14">
-                    </p>
                 </div>
-            </div>
         </div>
+                                <a href="JogoGratis.html" class="btn100 btn-primary-custom1" data-track="cta_click" data-track-cta="jogar_gratis" data-track-location="hero">JOGAR</a>
+
     </section>
     <footer class="footer-custom" id="footerCustom">
         <div class="container">
             <div class="text-center">
                 <h5 class="fw-bold mb-3" style="color: var(--accent-blue);">PHUZA</h5>
-                <p class="text-secondary">O jogo de desafios definitivo para maiores de 18 anos</p>
+                <p class="text-secondary">O jogo de desafios moçambicano para maiores de 18 anos</p>
+                <nav class="footer-links" aria-label="Ligações do rodapé">
+                    <a href="index.html">Início</a>
+                    <a href="JogoGratis.html">Jogo grátis</a>
+                    <a href="pago.html">Jogo pago</a>
+                    <a href="contacto.html">Contacto e suporte</a>
+                    <a href="privacidade.html">Privacidade</a>
+                    <button type="button" class="linklike" onclick="window.phuzaConsent &amp;&amp; phuzaConsent.open()">Cookies</button>
+                </nav>
                 <div class="social-links">
-                    <a href="#" class="text-secondary me-3"><i class="fab fa-facebook fa-2x"></i></a>
-                    <a href="#" class="text-secondary me-3"><i class="fab fa-instagram fa-2x"></i></a>
-                    <a href="#" class="text-secondary me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                    <a data-social="facebook" class="text-secondary me-3" aria-label="Facebook"><i class="fab fa-facebook fa-2x"></i></a>
+                    <a data-social="instagram" class="text-secondary me-3" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a>
+                    <a data-social="tiktok" class="text-secondary me-3" aria-label="TikTok"><i class="fab fa-tiktok fa-2x"></i></a>
+                    <a data-social="youtube" class="text-secondary me-3" aria-label="YouTube"><i class="fab fa-youtube fa-2x"></i></a>
                 </div>
                 <hr style="border-color: var(--accent-blue); opacity: 0.3;">
-                <p class="text-secondary">&copy; 2025 PHUZA. Todos os direitos reservados. | Jogo responsável - Maiores de 18 anos</p>
+                <p class="text-secondary">&copy; <span data-year>2026</span> PHUZA. Todos os direitos reservados. | Jogo responsável - Maiores de 18 anos. Bebe com moderação.</p>
             </div>
         </div>
+        
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="site.js"></script>
     <script>
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -222,6 +215,7 @@ function sortearFoto() {
         }, 100);
     }, 1000);
 
+    if (window.phuzaTrack) phuzaTrack('free_card_draw', { card_number: cardDrawCount + 1 });
     cardDrawCount++;
 }
 
@@ -236,6 +230,7 @@ document.querySelectorAll('.feature-card').forEach(card => {
 });
 
         function showPremiumOverlay() {
+            if (window.phuzaTrack) phuzaTrack('free_limit_reached', { free_cards: MAX_FREE_DRAWS });
             
             document.getElementById('gameInstructions').classList.add('blur-content');
             document.querySelector('.game-section').classList.add('blur-content');
@@ -260,6 +255,7 @@ document.querySelectorAll('.feature-card').forEach(card => {
         }
 
         function goToPremium() {
+            if (window.phuzaTrack) phuzaTrack('go_premium_click', { source: 'free_limit' });
 
             window.location.href = 'pago.html'; 
         }

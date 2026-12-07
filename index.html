@@ -3,61 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phuza -  Jogo de Desafios Moçambicano</title>
+    <title>Phuza | Jogo de desafios moçambicano para jogar no telemóvel</title>
+    <meta name="description" content="Phuza: mais de 250 cartas de desafios para animar qualquer convívio. Joga grátis 10 cartas e desbloqueia o jogo completo a partir de 10 MT por M-Pesa, e-Mola ou mKesh. Maiores de 18 anos.">
+    <meta name="theme-color" content="#141414">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_MZ">
+    <meta property="og:title" content="Phuza | Tira uma carta. Cumpre o desafio... ou bebe.">
+    <meta property="og:description" content="Mais de 250 desafios no telemóvel. 10 cartas grátis. Jogo completo a partir de 10 MT.">
+    <link rel="icon" type="image/png" href="zeinlok web logo1.png">
+    <script src="config.js"></script>
+    <script src="analytics.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="STYLE.css">
-    <link rel="icon" type="image/png" href="zeinlok web logo1.png">
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q27E7G194T"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-Q27E7G194T');
-</script>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="#">PHUZA</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <a class="navbar-brand" href="index.html">PHUZA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Início</a>
+                <ul class="navbar-nav me-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Jogar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="JogoGratis.html">Jogo grátis</a></li>
+                            <li><a class="dropdown-item" href="pago.html">Jogo pago</a></li>
+                        </ul>
                     </li>
-
-
-         <div class="dropdown" >
-                       <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="true" style="background-color: transparent; border: none;">
-                       jogar
-                          </button>
-                          <ul class="dropdown-menu dropdown-menu-dark">
-                         <li><a class="dropdown-item diviver" href="JogoGratis.html"> jogo gratis</a></li>
-                          <li><a class="dropdown-item divider" href="pago.html">jogo pago</a></li>
-                      </li>
-                      </ul>
-                   </div>
-                    <div class="dropdown" >
-                       <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="true" style="background-color: transparent; border: none;">
-                       Sobre
-                          </button>
-                          <ul class="dropdown-menu dropdown-menu-dark">
-                         <li><a class="dropdown-item diviver" href="#como-jogar">Como jogar</a></li>
-                          <li><a class="dropdown-item divider" href="#recursos">Recursos</a></li>
-                      </li>
-                      </ul>
-                   </div>
-                    <li class="nav-item">
+                    <li class="nav-item"><a class="nav-link" href="index.html#como-jogar">Como jogar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#planos">Preços</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">Perguntas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
                 </ul>
-                <a href="sorteio.html">
-                <button class="btn btn-hidden">ESCONDIDO</button>
-                 </a>
+                <a href="sorteio.html"><button class="btn btn-hidden" type="button">ESCONDIDO</button></a>
             </div>
         </div>
     </nav>
@@ -65,75 +48,76 @@
     <section id="home" class="hero-section">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-8">
+                <div class="col-lg-7">
+                    <span class="hero-kicker">Jogo de desafios moçambicano</span>
                     <h1 class="hero-title">PHUZA</h1>
-                    <p class="hero-subtitle">O jogo de desafios Moçambicano que vai testar você e seus amigos até o limite</p>
+                    <p class="hero-subtitle">Tira uma carta. Cumpre o desafio... ou bebe. Mais de 250 desafios para animar qualquer convívio, direto no teu telemóvel.</p>
                     <div class="d-flex flex-wrap">
-                        <a href="pago.html" class="btn btn-primary-custom">JOGAR AGORA</a>
-                        <button class="btn btn-secondary-custom">SABER MAIS</button>
+                        <a href="JogoGratis.html" class="btn btn-primary-custom" data-track="cta_click" data-track-cta="jogar_gratis" data-track-location="hero">JOGAR GRÁTIS</a>
+                        <a href="#como-jogar" class="btn btn-secondary-custom" data-track="cta_click" data-track-cta="saber_mais" data-track-location="hero">SABER MAIS</a>
+                    </div>
+                    <ul class="hero-trust">
+                        <li>Sem instalar nada</li>
+                        <li>10 cartas grátis para experimentar</li>
+                        <li>Pagamento por M-Pesa, e-Mola ou mKesh</li>
+                    </ul>
+                </div>
+                <div class="col-lg-5 mt-5 mt-lg-0">
+                    <div class="hero-card-demo" aria-hidden="true">
+                        <span class="hc-top">PHUZA</span>
+                        <span class="hc-main">CUMPRE...<br>OU BEBE!</span>
+                        <span class="hc-bottom">+18</span>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="hero-cards d-none d-lg-block">
-                        <div class="floating-card"></div>
-                        <div class="floating-card"></div>
-                        <div class="floating-card"></div>
-                    </div>
-                    <div class="imagem" >
-                    </div>
-                </div>
+            </div>
         </div>
     </section>
 
     <div class="container2">
         <div class="age-restriction">
-            <h3><i class="fas fa-exclamation-triangle"></i> ATENÇÃO - MAIORES DE 18 ANOS</h3>
-            <p>Este jogo contém desafios que são adequados apenas para adultos. É obrigatório ter mais de 18 anos para jogar.</p>
+            <h3>ATENÇÃO - MAIORES DE 18 ANOS</h3>
+            <p>Este jogo contém desafios adequados apenas para adultos. É obrigatório ter mais de 18 anos para jogar. Bebe com moderação e nunca conduzas depois de beber.</p>
         </div>
     </div>
+
     <section id="como-jogar" class="py-5">
         <div class="container">
             <div class="text-center mb-5">
-                <h2 class="display-4 fw-bold mb-4" style="color: var(--accent-blue);">Como Jogar</h2>
-                <p class="lead">Prepare-se para uma experiência única de desafios e diversão</p>
+                <h2 class="display-4 fw-bold mb-4" style="color: var(--accent-blue);">Como jogar</h2>
+                <p class="lead">Quatro passos, zero preparação. Funciona em qualquer telemóvel com internet.</p>
             </div>
             <div class="row">
                 <div class="col-md-6 mb-4">
                     <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h4 class="fw-bold mb-3">Reúna os Amigos</h4>
-                        <p>Junte seus amigos corajosos e preparem-se para enfrentar desafios únicos que vão testar a coragem de todos.</p>
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <h4 class="fw-bold mb-3">1. Junta a malta</h4>
+                        <p>Chama os amigos, abre o Phuza no telemóvel e passa-o de mão em mão.</p>
                     </div>
                 </div>
                 <div class="col-md-6 mb-4">
                     <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-cards-blank"></i>
-                        </div>
-                        <h4 class="fw-bold mb-3">Escolha uma Carta</h4>
-                        <p>Com mais de 250 cartas disponíveis, cada rodada traz um novo desafio maluco e imprevisível.</p>
+                        <div class="feature-icon"><i class="fas fa-clone"></i></div>
+                        <h4 class="fw-bold mb-3">2. Tira uma carta</h4>
+                        <p>Cada toque revela um desafio aleatório. Ninguém sabe o que vem a seguir.</p>
                     </div>
                 </div>
                 <div class="col-md-6 mb-4">
                     <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-bolt"></i>
-                        </div>
-                        <h4 class="fw-bold mb-3">Aceite o Desafio</h4>
-                        <p>Faça o desafio proposto na carta ou... beba! A escolha é sua, mas a diversão é garantida.</p>
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <h4 class="fw-bold mb-3">3. Cumpre... ou bebe</h4>
+                        <p>Faz o desafio da carta ou paga o preço. A escolha é tua, a diversão é garantida.</p>
                     </div>
                 </div>
                 <div class="col-md-6 mb-4">
                     <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-trophy"></i>
-                        </div>
-                        <h4 class="fw-bold mb-3">Seja o Mais Corajoso</h4>
-                        <p>Quem conseguir completar mais desafios será coroado como o mais corajoso da turma!</p>
+                        <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                        <h4 class="fw-bold mb-3">4. Conquista o título</h4>
+                        <p>No jogo completo tens uma tabela de pontuação. Quem cumprir mais desafios é o mais corajoso da turma.</p>
                     </div>
                 </div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="JogoGratis.html" class="btn btn-primary-custom" data-track="cta_click" data-track-cta="jogar_gratis" data-track-location="como_jogar">EXPERIMENTAR GRÁTIS</a>
             </div>
         </div>
     </section>
@@ -141,125 +125,163 @@
     <section id="recursos" class="py-5">
         <div class="container">
             <div class="text-center mb-5">
-                <h2 class="display-4 fw-bold mb-4" style="color: var(--accent-green);">Recursos do Jogo</h2>
-                <p class="lead">Tudo que você precisa para uma experiência inesquecível</p>
+                <h2 class="display-4 fw-bold mb-4" style="color: var(--accent-green);">Porque vais gostar</h2>
+                <p class="lead">Tudo o que precisas para uma noite que ninguém vai esquecer.</p>
             </div>
             <div class="row">
                 <div class="col-lg-4 mb-4">
                     <div class="feature-card text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-layer-group"></i>
-                        </div>
-                        <h4 class="fw-bold mb-3">250+ Cartas</h4>
-                        <p>Uma vasta coleção de desafios únicos e criativos para manter a diversão por horas.</p>
+                        <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                        <h4 class="fw-bold mb-3">250+ cartas</h4>
+                        <p>Uma coleção grande de desafios criativos para manter a diversão por horas.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 mb-4">
                     <div class="feature-card text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <h4 class="fw-bold mb-3">Mobile Friendly</h4>
-                        <p>Jogue em qualquer lugar, a qualquer hora. Totalmente otimizado para dispositivos móveis.</p>
+                        <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h4 class="fw-bold mb-3">Feito para o telemóvel</h4>
+                        <p>Joga em casa, na praia ou no churrasco. Sem instalar nada: abres e jogas.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 mb-4">
                     <div class="feature-card text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-random"></i>
-                        </div>
-                        <h4 class="fw-bold mb-3">Desafios Aleatórios</h4>
-                        <p>Cada partida é única com desafios selecionados aleatoriamente para máxima surpresa.</p>
+                        <div class="feature-icon"><i class="fas fa-random"></i></div>
+                        <h4 class="fw-bold mb-3">Sempre diferente</h4>
+                        <p>As cartas saem por sorteio, por isso cada jogo é único e imprevisível.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-   
-  
-
-    <section id="contato" class="tereno" >
-        
-
-       
+    <section id="planos" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold mb-4" style="color: var(--accent-blue);">Escolhe o teu tempo de jogo</h2>
+                <p class="lead">Experimenta grátis. Se gostares, paga só pelo tempo que vais usar.</p>
+            </div>
+            <div class="plan-grid">
+                <div class="plan-card free">
+                    <div class="plan-name">Grátis</div>
+                    <div class="plan-price">0 <small>MT</small></div>
+                    <div class="plan-note">10 cartas para experimentar</div>
+                    <a href="JogoGratis.html" class="btn btn-secondary-custom" data-track="cta_click" data-track-cta="jogar_gratis" data-track-location="planos">JOGAR GRÁTIS</a>
+                </div>
+                <div class="plan-card" data-plan="1h">
+                    <div class="plan-name">1 hora</div>
+                    <div class="plan-price"><span class="js-price">10</span> <small>MT</small></div>
+                    <div class="plan-note">250+ cartas e pontuação</div>
+                    <a href="verificacao.html?plano=1h" class="btn btn-primary-custom" data-track="select_item" data-track-plan="1h" data-track-location="planos">COMPRAR 1 HORA</a>
+                </div>
+                <div class="plan-card destaque" data-plan="12h">
+                    <span class="plan-tag">Mais popular</span>
+                    <div class="plan-name">12 horas</div>
+                    <div class="plan-price"><span class="js-price">50</span> <small>MT</small></div>
+                    <div class="plan-note">Poupas 58% face a 1 hora</div>
+                    <a href="verificacao.html?plano=12h" class="btn btn-primary-custom" data-track="select_item" data-track-plan="12h" data-track-location="planos">COMPRAR 12 HORAS</a>
+                </div>
+                <div class="plan-card" data-plan="24h">
+                    <span class="plan-tag">Melhor preço</span>
+                    <div class="plan-name">24 horas</div>
+                    <div class="plan-price"><span class="js-price">90</span> <small>MT</small></div>
+                    <div class="plan-note">Poupas 62% face a 1 hora</div>
+                    <a href="verificacao.html?plano=24h" class="btn btn-primary-custom" data-track="select_item" data-track-plan="24h" data-track-location="planos">COMPRAR 24 HORAS</a>
+                </div>
+            </div>
+            <p class="text-center text-secondary mt-4">Pagamento seguro pelo telemóvel (M-Pesa, e-Mola ou mKesh) através do PaySuite. Voltas automaticamente ao jogo depois de pagar e o tempo começa a contar nesse momento. O acesso fica ligado ao aparelho onde entraste.</p>
+        </div>
     </section>
 
-    
+    <section id="faq" class="py-5">
+        <div class="container" style="max-width: 860px;">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3" style="color: var(--accent-green);">Perguntas frequentes</h2>
+            </div>
+            <details class="faq">
+                <summary>O jogo é grátis?</summary>
+                <p>Tens 10 cartas grátis para experimentar. Para jogar com as 250+ cartas e a tabela de pontuação, escolhes um plano de 1 hora (10 MT), 12 horas (50 MT) ou 24 horas (90 MT).</p>
+            </details>
+            <details class="faq">
+                <summary>Como pago?</summary>
+                <p>Escolhes o plano, és levado à página de pagamento do PaySuite e pagas pelo telemóvel (M-Pesa, e-Mola ou mKesh). Quando o pagamento termina, voltas automaticamente ao Phuza com o jogo aberto.</p>
+            </details>
+            <details class="faq">
+                <summary>Quando começa a contar o tempo?</summary>
+                <p>Só quando voltas ao Phuza depois de pagar. No ecrã do jogo vês sempre quanto tempo falta.</p>
+            </details>
+            <details class="faq">
+                <summary>Paguei e não consegui entrar. E agora?</summary>
+                <p>Fala connosco no <a href="contacto.html" style="color: var(--accent-blue);">suporte</a> com o comprovativo do pagamento. Resolvemos o teu acesso.</p>
+            </details>
+            <details class="faq">
+                <summary>Posso jogar noutro telemóvel?</summary>
+                <p>O acesso fica ligado ao aparelho onde entraste depois de pagar. Se precisares de mudar de aparelho durante o tempo pago, contacta o suporte.</p>
+            </details>
+            <details class="faq">
+                <summary>Preciso de internet?</summary>
+                <p>Sim. As cartas são carregadas pela internet, por isso precisas de dados móveis ou Wi-Fi.</p>
+            </details>
+            <details class="faq">
+                <summary>Para quem é o Phuza?</summary>
+                <p>Só para maiores de 18 anos. Joga com responsabilidade: ninguém é obrigado a beber, e quem bebe não deve conduzir.</p>
+            </details>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container" style="max-width: 860px;">
+            <div class="contact-band">
+                <h3 class="fw-bold mb-2">Tens dúvidas ou precisas de ajuda?</h3>
+                <p class="mb-3">A nossa equipa responde-te com gosto.</p>
+                <a href="contacto.html" class="btn btn-primary-custom" data-track="cta_click" data-track-cta="contacto" data-track-location="faixa">FALAR CONNOSCO</a>
+            </div>
+        </div>
+    </section>
+
     <footer class="footer-custom">
         <div class="container">
             <div class="text-center">
                 <h5 class="fw-bold mb-3" style="color: var(--accent-blue);">PHUZA</h5>
-                <p class="text-secondary">O jogo de desafios definitivo para maiores de 18 anos</p>
+                <p class="text-secondary">O jogo de desafios moçambicano para maiores de 18 anos</p>
+                <nav class="footer-links" aria-label="Ligações do rodapé">
+                    <a href="index.html">Início</a>
+                    <a href="JogoGratis.html">Jogo grátis</a>
+                    <a href="pago.html">Jogo pago</a>
+                    <a href="contacto.html">Contacto e suporte</a>
+                    <a href="privacidade.html">Privacidade</a>
+                    <button type="button" class="linklike" onclick="window.phuzaConsent &amp;&amp; phuzaConsent.open()">Cookies</button>
+                </nav>
                 <div class="social-links">
-                    <a href="#" class="text-secondary me-3"><i class="fab fa-facebook fa-2x"></i></a>
-                    <a href="#" class="text-secondary me-3"><i class="fab fa-instagram fa-2x"></i></a>
-                    <a href="#" class="text-secondary me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                    <a data-social="facebook" class="text-secondary me-3" aria-label="Facebook"><i class="fab fa-facebook fa-2x"></i></a>
+                    <a data-social="instagram" class="text-secondary me-3" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a>
+                    <a data-social="tiktok" class="text-secondary me-3" aria-label="TikTok"><i class="fab fa-tiktok fa-2x"></i></a>
+                    <a data-social="youtube" class="text-secondary me-3" aria-label="YouTube"><i class="fab fa-youtube fa-2x"></i></a>
                 </div>
                 <hr style="border-color: var(--accent-blue); opacity: 0.3;">
-                <p class="text-secondary">&copy; 2025 PHUZA. Todos os direitos reservados. | Jogo responsável - Maiores de 18 anos</p>
+                <p class="text-secondary">&copy; <span data-year>2026</span> PHUZA. Todos os direitos reservados. | Jogo responsável - Maiores de 18 anos. Bebe com moderação.</p>
             </div>
         </div>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="site.js"></script>
     <script>
-        
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
+        // Barra de navegacao mais escura ao descer
+        window.addEventListener('scroll', function () {
+            var navbar = document.querySelector('.navbar-custom');
+            navbar.style.background = window.scrollY > 50 ? 'rgba(20, 20, 20, 0.98)' : 'rgba(20, 20, 20, 0.95)';
         });
 
-        window.addEventListener('scroll', function() {
-            const navbar = document.querySelector('.navbar-custom');
-            if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(20, 20, 20, 0.98)';
-            } else {
-                navbar.style.background = 'rgba(20, 20, 20, 0.95)';
-            }
-        });
-
-        var fotos = document.querySelectorAll('.foto');
-        var cardDisplay = document.getElementById('cardDisplay');
-
-        function sortearFoto() {
-            if (fotos.length === 0) return;
-            
-            var numeroSorteado = Math.floor(Math.random() * fotos.length);
-            var cartaSorteada = fotos[numeroSorteado];
-            
-            cardDisplay.classList.remove('visible');
-            
-            cardDisplay.innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--accent-blue); font-size: 2rem;"><i class="fas fa-spinner fa-spin"></i></div>';
-            cardDisplay.classList.add('visible');
-            
-            setTimeout(function() {
-                cardDisplay.innerHTML = '<img src="' + cartaSorteada.src + '" alt="' + cartaSorteada.alt + '" style="width: 100%; height: 100%; object-fit: cover; border-radius: 17px;">';
-                
-                cardDisplay.style.transform = 'scale(0.8) rotateY(180deg)';
-                setTimeout(function() {
-                    cardDisplay.style.transform = 'scale(1) rotateY(0deg)';
-                }, 100);
-            }, 1000);
-        }
-
-        document.querySelectorAll('.feature-card').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-10px) scale(1.02)';
+        // Precos e ligacoes dos planos vem do config.js (uma unica fonte de verdade)
+        (function () {
+            var planos = (window.PHUZA && window.PHUZA.PLANOS) || [];
+            planos.forEach(function (p) {
+                var card = document.querySelector('.plan-card[data-plan="' + p.id + '"]');
+                if (!card) return;
+                var price = card.querySelector('.js-price'); if (price) price.textContent = p.preco;
+                var a = card.querySelector('a[data-track-plan]'); if (a) a.setAttribute('data-track-price', p.preco);
             });
-            
-            card.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0) scale(1)';
-            });
-        });
+        })();
     </script>
 </body>
 </html>

@@ -22,7 +22,6 @@
   }
 
   ready(function () {
-    var wa = window.phuzaWhatsAppLink("Ola! Preciso de ajuda com o Phuza.");
 
     // Ligacoes de suporte no corpo da pagina: <a data-wa="mensagem opcional">
     document.querySelectorAll("[data-wa]").forEach(function (a) {
@@ -52,17 +51,5 @@
 
     // Ano atual no rodape
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
-
-    // Botao flutuante de suporte (nao aparece em paginas com data-no-float)
-    if (wa && !document.body.hasAttribute("data-no-float")) {
-      var f = document.createElement("a");
-      f.className = "phz-wa"; f.href = wa; f.target = "_blank"; f.rel = "noopener";
-      f.setAttribute("aria-label", "Falar com o suporte no WhatsApp");
-      f.setAttribute("data-track", "support_click");
-      f.setAttribute("data-track-channel", "whatsapp_float");
-      f.style.display = "inline-block";
-      f.textContent = "\uD83D\uDCAC Suporte";
-      document.body.appendChild(f);
-    }
   });
 })();
